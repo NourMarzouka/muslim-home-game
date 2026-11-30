@@ -1,8 +1,8 @@
 # بيتي المسلم — My Muslim Home
 
-لعبة للأطفال (حوالي ٥ سنوات) لتعلّم الأذكار اليومية والآداب وخطوات الوضوء، بأصوات أطفال. يجمع الطفل القطع النقدية ويزيّن بها بيته.
+لعبة للأطفال (حوالي ٥ سنوات) لتعلّم الأذكار اليومية والآداب وخطوات الوضوء، بصوت واضح. يجمع الطفل القطع النقدية ويزيّن بها بيته.
 
-A game for children around age 5 to learn the daily adhkar, good manners and the steps of wudu, in children's voices. They earn coins and furnish their home.
+A game for children around age 5 to learn the daily adhkar, good manners and the steps of wudu, in clear voices (Arabic: Hamed, chosen by ear as the clearest; English: a child's voice). They earn coins and furnish their home.
 
 🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما
 
@@ -28,4 +28,4 @@ A game for children around age 5 to learn the daily adhkar, good manners and the
 
 اعتمدنا فقط ما ثبت في القرآن الكريم وصحيحي البخاري ومسلم، وما صحّ في سنن أبي داود والترمذي. مصدر كل ذكر وأدب مكتوب في قسم «للأهل» داخل اللعبة، وفي `ADHKAR` و`ADAB` و`WUDU` في `index.html`. الوضوء على حديث عثمان رضي الله عنه (البخاري ١٥٩، مسلم ٢٢٦).
 
-الأذكار بصوت قارئ (Microsoft Hamed) وباقي الكلام بصوت طفلة. النطق صوت آلي من Microsoft، فاحرصوا على أن يسمع الطفل الأذكار منكم أيضًا.
+كل الكلام العربي بصوت حامد (Microsoft Hamed)، اخترناه بالسمع لأنه الأوضح نطقًا. النطق صوت آلي من Microsoft، فاحرصوا على أن يسمع الطفل الأذكار منكم أيضًا.
