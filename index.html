@@ -408,7 +408,7 @@ html[lang=en] .credit.sm{direction:ltr}
 /*VOICE-DATA-START*/
 /* What the voice actually reads: a ta marbuta with no vowel after it (end of سَمَكَة، ذُرَة…) is read as a
    clear pausal "هْ" (سَمَكَهْ), so the voice never drops it and says "سَمَك". The screen keeps the normal spelling. */
-const SPOKEN=t=>String(t).replace(/ة(?![ً-ْ])/g,'هْ');
+const SPOKEN=t=>{t=String(t);if(typeof SAY_AS!=='undefined')for(const k in SAY_AS)t=t.split(k).join(SAY_AS[k]);return t.replace(/ة(?![ً-ْ])/g,'هْ');}; // SAY_AS (if a game has it): words the voice misreads, said another way
 /* ===== Only what is authentic (Qur'an, Sahih al-Bukhari, Sahih Muslim, and hadith graded sahih). Every entry keeps its source. =====
    Adhkar: ch = the picture of the moment, name = when we say it, word = what we say. The game code calls them "letters"
    (it is shared with the letter games): they are learned a few at a time. */
@@ -466,6 +466,9 @@ const HOME=[
  ['alarm',10,'⏰','مُنَبِّه',[59,51,.85]],['puzzle',10,'🧩','أُحْجِيَّة',[71,51,.85]],['paints',12,'🎨','أَلْوَان',[83,51,.85]],['globe',15,'🌍','كُرَةٌ أَرْضِيَّةٌ',[78,65,.8]],
  ['tree',15,'🌳','شَجَرَة',[5,24,1.6]],['bike',18,'🚲','دَرَّاجَة',[95,24,1.1]],['tap',12,'🚰','صُنْبُور',[95,33,.8]],['lantern',20,'🏮','فَانُوس',[30,77,.8]],['bird',25,'🐦','عُصْفُور',[70,80,.9]],
 ].map(([id,price,pic,name,pos])=>({id,price,pic,name,pos}));
+
+/* the voice misreads a hamza with tanween at the end («مَاءً»): it is written correctly on screen but said with a pausal stop (chosen by ear) */
+var SAY_AS={'نَسْقِيهَا مَاءً':'نَسْقِيهَا مَاءْ'};
 
 /* every text the child sees or hears (this game is in Arabic only) */
 const TX_AR={
