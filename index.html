@@ -862,6 +862,7 @@ const pool=()=>LETTERS.slice(0,S.unl[LANG]);
 const mst=ch=>S.mastery[ch]||0;
 let lastTarget=null,pendingNew=[];
 function pickTarget(){
+  if(G&&G.deck&&G.deck.length){lastTarget=G.deck.shift();return lastTarget;}
   const p=pool(),newest=p[p.length-1];
   const w=p.map(L=>L===lastTarget?0:(1/(1+mst(L.ch))+(L===newest?.7:0)));
   let tot=w.reduce((a,b)=>a+b,0),x=Math.random()*tot;
@@ -875,7 +876,7 @@ function choicesFor(t,k=3){
 }
 function learned(L,firstTry){
   if(firstTry)S.mastery[L.ch]=mst(L.ch)+1;
-  if(S.unl[LANG]<LETTERS.length&&pool().every(x=>mst(x.ch)>=2)){S.unl[LANG]++;pendingNew.push(LETTERS[S.unl[LANG]-1]);}
+  if(S.unl[LANG]<LETTERS.length&&pool().every(x=>mst(x.ch)>=1)){S.unl[LANG]++;pendingNew.push(LETTERS[S.unl[LANG]-1]);}
   save();updateLetPill();
 }
 function updateLetPill(){$('#letNum').textContent=S.unl[LANG]+'/'+LETTERS.length;}
@@ -890,6 +891,8 @@ function startGame(type){
   hide('#games');hide('#done');show('#play');
   if(G)stopGame();
   G={type,step:0,total:{balloon:5,trace:6,memory:3}[type]||5,earned:0,timers:[],alive:true};
+  if(type==='listen'||type==='picture'){const p=pool(),nw=p[p.length-1];
+    G.deck=shuffle(p.slice()).sort((a,b)=>(b===nw)-(a===nw)||mst(a.ch)-mst(b.ch)).slice(0,5);G.total=G.deck.length;}
   syncCoins();renderDots();nextStep();
 }
 function stopGame(){if(!G)return;G.alive=false;G.timers.forEach(t=>{clearInterval(t);clearTimeout(t);});G.timers=[];}
