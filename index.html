@@ -504,6 +504,7 @@ const TX_AR={
   locked:'هَذَا الذِّكْرُ مُقْفَلٌ. اِلْعَبْ لِتَفْتَحَهُ!',
   hello:'مَرْحَبًا! أَنَا الْبُومَةُ نُونُو. هَيَّا نَتَعَلَّمُ الْأَذْكَارَ وَالْآدَابَ، وَنُزَيِّنُ بَيْتَنَا!',
   welcomeBack:'أَهْلًا بِعَوْدَتِكَ! هَيَّا نُكْمِلُ تَزْيِينَ بَيْتِنَا',
+  night:'تُصْبِحُ عَلَى خَيْرٍ يَا بَيْتِي',day:'صَبَاحُ الْخَيْرِ يَا بَيْتِي',
   giftAsk:'هَدِيَّةٌ لَكَ! اِضْغَطْ عَلَيْهَا',
   giftGot:'هَدِيَّةُ الْيَوْمِ! نُقُودٌ جَدِيدَةٌ لِبَيْتِكَ',
   srcHead:'📚 مصادر الأذكار والآداب',
@@ -1194,6 +1195,31 @@ say=async function(t){
     else{const p=parts[i].trim();if(p.replace(/[\s،.؟?!:]/g,''))await sayChild(p);}
   }
 };
+/* ---------- day and night (as in the city game): tap the sun for night, tap the moon for morning ---------- */
+(function(){
+  const sc=$('#scene');let sun=sc.querySelector('.sun');
+  if(!sun){sun=document.createElement('div');sun.className='sun dnsun';sc.appendChild(sun);}   // a scene without a sun gets one
+  const css=document.createElement('style');
+  css.textContent=`#scene .sun{cursor:pointer;z-index:21;transition:opacity 1s}
+.dnsun{position:absolute;top:13%;left:5%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff8c4 0 35%,#ffe066 60%,#ffc21a 100%);box-shadow:0 0 0 12px rgba(255,230,120,.35)}
+.dnsky{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity 1.2s;background:linear-gradient(rgba(8,16,64,.8),rgba(14,28,90,.5) 40%,rgba(10,18,60,.38))}
+.dnsky i{position:absolute;color:#fff9c4;font-style:normal;animation:dnblink 1.6s steps(2) infinite}
+@keyframes dnblink{50%{opacity:.25}}
+.dnmoon{position:absolute;z-index:21;font-size:70px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s;filter:drop-shadow(0 0 20px #fff6b0)}
+#scene.night .dnsky{opacity:1}#scene.night .dnmoon{opacity:1;pointer-events:auto}#scene.night .sun{opacity:0;pointer-events:none}
+#scene:has(#w-sub.on) .dnsun,#scene:has(#w-sub.on) .dnmoon{display:none}`;   /* no sun or moon under the sea */
+  document.head.appendChild(css);
+  const sky=document.createElement('div');sky.className='dnsky';let st='';
+  for(let i=0;i<28;i++)st+=`<i style="left:${Math.random()*100}%;top:${Math.random()*30}%;font-size:${8+Math.random()*12}px;animation-delay:${-Math.random()*2}s">✦</i>`;
+  sky.innerHTML=st;
+  const moon=document.createElement('div');moon.className='dnmoon';moon.textContent='🌙';
+  sc.appendChild(sky);sc.appendChild(moon);
+  const place=()=>{const r=sun.getBoundingClientRect(),s=sc.getBoundingClientRect();
+    moon.style.left=(r.left-s.left+r.width/2-35)+'px';moon.style.top=(r.top-s.top+r.height/2-38)+'px';};
+  function setNight(on){place();sc.classList.toggle('night',on);on?SFX.night():SFX.day();say(T(on?'night':'day'));}
+  sun.addEventListener('click',()=>setNight(true));moon.addEventListener('click',()=>setNight(false));
+  addEventListener('resize',place);place();
+})();
 
 setLang(S.lang||'ar');sndIcon();syncCoins();
 

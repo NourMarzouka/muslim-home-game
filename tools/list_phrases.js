@@ -18,7 +18,7 @@ const T = TX.ar, set = new Set();
 T.praise.forEach(p => set.add(p)); // praise and the sentence after it are recorded apart
 for (const k of ['restSay', 'restBack']) set.add(RTX.ar[k]);
 for (const k of ['tryOnce', 'wuduAsk', 'wuduNot', 'wuduDone', 'shopOpen', 'needMoney', 'homeNicer', 'chooseGame', 'memoryAsk', 'roundDone',
-  'myLetters', 'locked', 'hello', 'welcomeBack', 'giftAsk', 'giftGot']) { if (typeof T[k] !== 'string') throw new Error('missing ' + k); set.add(T[k]); }
+  'myLetters', 'locked', 'hello', 'welcomeBack', 'night', 'day', 'giftAsk', 'giftGot']) { if (typeof T[k] !== 'string') throw new Error('missing ' + k); set.add(T[k]); }
 // a sentence may hold ⟦k⟧ = dhikr k, said in the reciter's voice: record the child's parts around it on their own
 const addMixed = s => s.split(/⟦\d+⟧/).forEach(p => { p = p.trim(); if (p.replace(/[\s،.؟?!:]/g, '')) set.add(p); });
 for (const L of LETTERS_AR) {
