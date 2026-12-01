@@ -1244,7 +1244,15 @@ const RTX={
 };
 /*REST-DATA-END*/
 const RT=k=>(RTX[LANG]||RTX.ar)[k], REST_MIN=10;
-if(typeof S.rest!=='number')S.rest=20; // minutes of play before a rest; 0 = off
+/* The play time is shared by all our games: they are on the same site, so they share this browser storage.
+   A child who moves from one game to another keeps the same count, and a rest in one game is a rest in all of them.
+   rest = minutes of play before a rest (0 = off), playSec = seconds played, restUntil = when the rest ends. */
+const RKEY='nourKidsPlayTime_v1';
+function loadR(){let r=null;try{r=JSON.parse(localStorage.getItem(RKEY));}catch(e){}
+  if(!r||typeof r!=='object'||typeof r.rest!=='number')r={rest:typeof S.rest==='number'?S.rest:20,playSec:S.playSec||0,restUntil:S.restUntil||0}; // first time: take this game's own setting
+  return r;}
+let R=loadR();
+function saveR(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){}}
 (function(){
   const st=document.createElement('style');
   st.textContent=`#rest{z-index:50;background:linear-gradient(#2b2a5e,#5b4a9a);color:#fff;gap:10px;text-align:center;padding:20px}
@@ -1263,23 +1271,25 @@ function restTexts(){
   const d=n=>LANG==='ar'?String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):n;
   $('#restT').textContent=RT('restTitle');$('#restX').textContent=RT('restText');$('#restH').textContent=RT('restHold');
   $('#timeHead').textContent=RT('timeHead');$('#timeNote').textContent=RT('timeNote');
-  $('#restSel').innerHTML=[0,15,20,30,45,60].map(m=>`<option value="${m}"${m===S.rest?' selected':''}>${m?d(m)+' '+RT('min'):RT('timeOff')}</option>`).join('');
+  $('#restSel').innerHTML=[0,15,20,30,45,60].map(m=>`<option value="${m}"${m===R.rest?' selected':''}>${m?d(m)+' '+RT('min'):RT('timeOff')}</option>`).join('');
 }
-$('#restSel').onchange=e=>{S.rest=+e.target.value;S.playSec=0;save();};
-const resting=()=>S.restUntil>Date.now();
+$('#restSel').onchange=e=>{R=loadR();R.rest=+e.target.value;R.playSec=0;saveR();};
+const resting=()=>R.restUntil>Date.now();
 function showRest(talk){hideHand();show('#rest');tickRest();if(talk)say(RT('restSay'));}
-function endRest(talk){S.restUntil=0;S.playSec=0;save();hide('#rest');if(talk)say(RT('restBack'));resetIdle();}
-function tickRest(){const s=Math.max(0,Math.ceil((S.restUntil-Date.now())/1000));$('#restC').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function endRest(talk){R=loadR();R.restUntil=0;R.playSec=0;saveR();hide('#rest');if(talk)say(RT('restBack'));resetIdle();}
+function tickRest(){const s=Math.max(0,Math.ceil((R.restUntil-Date.now())/1000));$('#restC').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
 holdButton($('#restHold'),2000,()=>{SFX.tap();endRest(false);});
 // counts only while the game is on screen; the rest starts at a natural pause (never in the middle of a round)
 setInterval(()=>{
   if(document.hidden)return;
+  R=loadR(); // another game may have counted or started a rest
+  if($('#restSel').value!==String(R.rest))restTexts(); // the setting was changed in another game
   const shown=$('#rest').classList.contains('show');
   if(resting()){if(!shown)showRest(false);tickRest();return;}
   if(shown){endRest(true);return;}
-  if(!S.rest||$('#start').classList.contains('show'))return;
-  S.playSec=(S.playSec||0)+1;if(S.playSec%15===0)save();
-  if(S.playSec>=S.rest*60&&!G){S.restUntil=Date.now()+REST_MIN*60000;S.playSec=0;save();showRest(true);}
+  if(!R.rest||$('#start').classList.contains('show'))return;
+  R.playSec=(R.playSec||0)+1;
+  if(R.playSec>=R.rest*60&&!G){R.restUntil=Date.now()+REST_MIN*60000;R.playSec=0;saveR();showRest(true);}else saveR();
 },1000);
 const _setLang=setLang;setLang=function(l){_setLang(l);restTexts();};
 restTexts();
