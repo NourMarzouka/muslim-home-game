@@ -2,32 +2,32 @@
 Usage:  HUMAIN_VOICE_API_KEY=... python tools/make_voices.py
         (pip install edge-tts humain-voice==0.20.1; needs internet and ffmpeg)
 Existing clips are kept, so re-running only records new sentences.
-Arabic and the adhkar use HUMAIN Voice "mul_youssef", chosen by ear because it says the emphatic «الله»
-correctly (every Microsoft, Google and open voice tried got it wrong). English cheers stay a child's voice (edge-tts)."""
+Both voices are HUMAIN Voice, chosen by ear because they say the emphatic «الله» correctly (every Microsoft,
+Google and open voice tried got it wrong): the adhkar are "mul_youssef"; the game's sentences are "mul_sara",
+whose Fusha is clearer. English cheers stay a child's voice (edge-tts)."""
 import asyncio, json, os, subprocess, sys, tempfile, wave
 import edge_tts
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 VOICE_DIR = os.path.join(ROOT, 'voice')
-HUMAIN_VOICE = 'mul_youssef'
-# lang -> ('humain', label) or (edge voice, rate, pitch)
+# lang -> ('humain', voice label) or (edge voice, rate, pitch)
 VOICES = {
-    'ar': ('humain', HUMAIN_VOICE),
+    'ar': ('humain', 'mul_sara'),                    # the game's sentences, in Fusha
     'en': ('en-US-AnaNeural', '-4%', '+0Hz'),        # a real child's voice
     'cheer': ('en-US-AnaNeural', '+0%', '+8Hz'),     # "Yay!" / "Hooray!" / "Wow!"
-    'dk': ('humain', HUMAIN_VOICE),                  # the adhkar themselves
+    'dk': ('humain', 'mul_youssef'),                 # the adhkar themselves
 }
 HUMAIN = {}
 
-async def humain_save(text, out):
+async def humain_save(text, label, out):
     from humain_voice import tts
     async with HUMAIN.setdefault('lock', asyncio.Lock()):
       if 'client' not in HUMAIN:
         c = tts.TTSClient(); await c.__aenter__()
         voices = await c.list_voices(timeout_seconds=10.0)
         HUMAIN.update(client=c, model=tts.TtsModel.Nebula, sr=tts.get_sample_rate(tts.TtsModel.Nebula),
-                      id=next(v['id'] for v in voices if v.get('label') == HUMAIN_VOICE))
-    pcm = await HUMAIN['client'].synthesize(text, voice_id=HUMAIN['id'], model=HUMAIN['model'], timeout_seconds=30.0)
+                      ids={v.get('label'): v['id'] for v in voices})
+    pcm = await HUMAIN['client'].synthesize(text, voice_id=HUMAIN['ids'][label], model=HUMAIN['model'], timeout_seconds=30.0)
     with tempfile.TemporaryDirectory() as d:
         w = os.path.join(d, 'a.wav')
         with wave.open(w, 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(HUMAIN['sr']); f.writeframes(pcm)
@@ -43,7 +43,7 @@ async def record(item, sem, stats):
         for attempt in range(4):
             try:
                 if spec[0] == 'humain':
-                    await humain_save(item['text'], out)
+                    await humain_save(item['text'], spec[1], out)
                 else:
                     await edge_tts.Communicate(item['text'], spec[0], rate=spec[1], pitch=spec[2]).save(out)
                 stats['new'] += 1
