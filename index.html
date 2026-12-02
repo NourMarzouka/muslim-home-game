@@ -367,6 +367,7 @@ html[lang=en] .credit.sm{direction:ltr}
   <div class="bgrid" id="bgrid"></div>
   <button class="holdb" id="parentsBtn"><span class="fill"></span><span data-t="parentsBtn">👪 للأهل — اضغط مطوّلًا</span></button>
   <div class="credit sm" data-t="credit">🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما</div>
+  <div style="text-align:center;padding:0 10px 14px"><button class="discBtn discOpen" type="button">⚠️ تنبيه وإخلاء مسؤولية · Disclaimer</button></div>
 </div>
 
 <!-- parents: where progress is kept, backup / restore, reset -->
@@ -389,7 +390,7 @@ html[lang=en] .credit.sm{direction:ltr}
       <div class="prow" id="resetAsk" hidden><span data-t="confirmReset">هل تريد مسح كل التقدم؟</span><button class="pbtn red" id="resetYes" data-t="resetYes">نعم، امسح</button><button class="pbtn" id="resetNo" data-t="resetNo">لا</button></div>
     </div>
     <div class="pmsg" id="pmsg"></div>
-    <div style="text-align:center"><a class="pgh" href="https://github.com/Nourmarzouka/muslim-home-game" target="_blank" rel="noopener">github.com/Nourmarzouka/muslim-home-game ↗</a></div>
+    <div style="text-align:center"><a class="pgh" href="https://github.com/Nourmarzouka/muslim-home-game" target="_blank" rel="noopener">github.com/Nourmarzouka/muslim-home-game ↗</a><br><a class="pgh" href="https://nourmarzouka.github.io/muslim-home-game/portable/MuslimHome.html" download="MuslimHome.html" style="direction:rtl">⬇️ للعب بدون إنترنت · Offline</a><br><button class="discBtn discOpen" type="button">⚠️ تنبيه وإخلاء مسؤولية · Disclaimer</button></div>
     <button class="cbtn blue" id="closeParents">👍</button>
   </div>
 </div>
@@ -1313,13 +1314,13 @@ restTexts();
   <p class="den">للإبلاغ عن خطأ / Report a mistake: <a href="https://github.com/NourMarzouka/muslim-home-game/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
 </dialog>
 <script>
-(()=>{const d=document.getElementById('discDlg'),b=document.getElementById('discBtn');if(!d||!b)return;
+(()=>{const d=document.getElementById('discDlg'),bs=document.querySelectorAll('#discBtn,.discOpen');if(!d||!bs.length)return;
  const open=()=>{if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');};
  const close=()=>{if(d.close)d.close();else d.removeAttribute('open');};
- b.addEventListener('click',e=>{e.stopPropagation();open();});
+ bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open();}));
  d.querySelector('.dx').addEventListener('click',e=>{e.stopPropagation();close();});
  d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)close();});
- ['pointerdown','touchstart','mousedown'].forEach(t=>{b.addEventListener(t,e=>e.stopPropagation());d.addEventListener(t,e=>e.stopPropagation());});
+ ['pointerdown','touchstart','mousedown'].forEach(t=>{bs.forEach(b=>b.addEventListener(t,e=>e.stopPropagation()));d.addEventListener(t,e=>e.stopPropagation());});
 })();
 </script>
 </body>
