@@ -31,3 +31,9 @@ A game for children around age 5 to learn the daily adhkar, good manners and the
 اعتمدنا فقط ما ثبت في القرآن الكريم وصحيحي البخاري ومسلم، وما صحّ في سنن أبي داود والترمذي. مصدر كل ذكر وأدب مكتوب في قسم «للأهل» داخل اللعبة، وفي `ADHKAR` و`ADAB` و`WUDU` في `index.html`. الوضوء على حديث عثمان رضي الله عنه (البخاري ١٥٩، مسلم ٢٢٦).
 
 كل الكلام العربي بصوت حامد (Microsoft Hamed)، اخترناه بالسمع لأنه الأوضح نطقًا. النطق صوت آلي من Microsoft، فاحرصوا على أن يسمع الطفل الأذكار منكم أيضًا.
+
+## ⚠️ تنبيه وإخلاء مسؤولية / Disclaimer
+
+صُمّمت هذه اللعبة بعناية، لكنها قد تحتوي على أخطاء في النطق أو الكتابة أو المحتوى، فالأصوات مولّدة بالحاسوب. إن وجدتم خطأً فأخبرونا لنصلحه عبر [GitHub Issues](https://github.com/NourMarzouka/muslim-home-game/issues). تُقدَّم اللعبة كما هي، دون أي ضمان، والمصمّم غير مسؤول عن طريقة استخدامها ولا عن أي عواقب أو أضرار تنتج عن استخدامها. يُستحسن أن يلعب الأطفال تحت إشراف الأهل، وألّا تكون اللعبة بديلًا عن المعلّم.
+
+This game was made with care, but it may contain mistakes in pronunciation, spelling or content; the voices are computer-generated. If you find a mistake, please tell us through [GitHub Issues](https://github.com/NourMarzouka/muslim-home-game/issues) so we can fix it. The game is provided as is, without any warranty, and the designer is not responsible for how it is used or for any consequences or harm resulting from its use. Children should play under parental supervision, and the game is not a replacement for a teacher.

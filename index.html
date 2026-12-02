@@ -272,6 +272,16 @@ html[lang=en] .credit.sm{direction:ltr}
 .mc.flip .mb{transform:rotateY(180deg)}
 .mc.flip .mf{transform:rotateY(360deg)}
 .mc.ok .mf{background:linear-gradient(#e9ffe9,#a8f0b8);animation:win .7s}
+
+/* disclaimer */
+.discBtn{background:none;border:0;padding:0;margin-top:4px;font:inherit;font-size:13px;font-weight:800;color:#5b3d9c;text-decoration:underline;cursor:pointer;display:inline-block}
+.discDlg{margin:auto;border:0;border-radius:24px;padding:16px 18px 14px;width:min(460px,92vw);max-height:86vh;overflow:auto;font-family:inherit;font-weight:600;color:#3b2a5a;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.3);line-height:1.6;font-size:16px;text-align:right;direction:rtl}
+.discDlg::backdrop{background:rgba(30,20,60,.45)}
+.discDlg h3{font-size:22px;margin:0 0 8px;color:#5b3d9c;font-weight:800}
+.discDlg p{margin:0 0 10px}
+.discDlg .den{font-size:14px;color:#6a5a9a;direction:ltr;text-align:left}
+.discDlg a{color:#5b3d9c}
+.discDlg .dx{float:left;border:0;background:#eee6ff;border-radius:50%;width:40px;height:40px;font:inherit;font-size:20px;line-height:1;cursor:pointer;color:#5b3d9c;margin:0 0 6px 6px}
 </style>
 </head>
 <body>
@@ -309,7 +319,7 @@ html[lang=en] .credit.sm{direction:ltr}
   <div class="title" data-t="title">بيتي المسلم</div>
   <div class="owlbig" id="owlStart"></div>
   <div class="langs"><button class="langb" data-lang="ar" style="width:200px">▶<small>ابدأ</small></button></div>
-  <div class="credit">🤍 تصميم: نور الدين صلاح<br>صدقة جارية عن والديه — غفر الله لهما<span class="en">Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forgive them</span><a class="gh" href="https://github.com/Nourmarzouka/muslim-home-game" target="_blank" rel="noopener">GitHub ↗</a> · <a class="gh" id="dlOffline" href="https://nourmarzouka.github.io/muslim-home-game/portable/MuslimHome.html" download="MuslimHome.html" style="direction:rtl">⬇️ للعب بدون إنترنت · Offline</a></div>
+  <div class="credit">🤍 تصميم: نور الدين صلاح<br>صدقة جارية عن والديه — غفر الله لهما<span class="en">Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forgive them</span><a class="gh" href="https://github.com/Nourmarzouka/muslim-home-game" target="_blank" rel="noopener">GitHub ↗</a> · <a class="gh" id="dlOffline" href="https://nourmarzouka.github.io/muslim-home-game/portable/MuslimHome.html" download="MuslimHome.html" style="direction:rtl">⬇️ للعب بدون إنترنت · Offline</a> · <button class="discBtn" id="discBtn" type="button">⚠️ إخلاء مسؤولية</button></div>
 </div>
 
 <!-- daily gift -->
@@ -1293,6 +1303,24 @@ setInterval(()=>{
 },1000);
 const _setLang=setLang;setLang=function(l){_setLang(l);restTexts();};
 restTexts();
+</script>
+
+<dialog class="discDlg" id="discDlg" aria-labelledby="discTitle">
+  <button class="dx" type="button" aria-label="إغلاق · Close">✕</button>
+  <h3 id="discTitle">⚠️ تنبيه وإخلاء مسؤولية</h3>
+  <p>صُمّمت هذه اللعبة بعناية، لكنها قد تحتوي على أخطاء في النطق أو الكتابة أو المحتوى، فالأصوات مولّدة بالحاسوب. إن وجدتم خطأً فأخبرونا لنصلحه. تُقدَّم اللعبة كما هي، دون أي ضمان، والمصمّم غير مسؤول عن طريقة استخدامها ولا عن أي عواقب أو أضرار تنتج عن استخدامها. يُستحسن أن يلعب الأطفال تحت إشراف الأهل، وألّا تكون اللعبة بديلًا عن المعلّم.</p>
+  <p class="den">This game was made with care, but it may contain mistakes in pronunciation, spelling or content; the voices are computer-generated. If you find a mistake, please tell us so we can fix it. The game is provided as is, without any warranty, and the designer is not responsible for how it is used or for any consequences or harm resulting from its use. Children should play under parental supervision, and the game is not a replacement for a teacher.</p>
+  <p class="den">للإبلاغ عن خطأ / Report a mistake: <a href="https://github.com/NourMarzouka/muslim-home-game/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('discDlg'),b=document.getElementById('discBtn');if(!d||!b)return;
+ const open=()=>{if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');};
+ const close=()=>{if(d.close)d.close();else d.removeAttribute('open');};
+ b.addEventListener('click',e=>{e.stopPropagation();open();});
+ d.querySelector('.dx').addEventListener('click',e=>{e.stopPropagation();close();});
+ d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)close();});
+ ['pointerdown','touchstart','mousedown'].forEach(t=>{b.addEventListener(t,e=>e.stopPropagation());d.addEventListener(t,e=>e.stopPropagation());});
+})();
 </script>
 </body>
 </html>
