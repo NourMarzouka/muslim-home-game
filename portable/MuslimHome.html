@@ -1351,5 +1351,21 @@ restTexts();
  ['pointerdown','touchstart','mousedown'].forEach(t=>{bs.forEach(b=>b.addEventListener(t,e=>e.stopPropagation()));d.addEventListener(t,e=>e.stopPropagation());});
 })();
 </script>
+
+<script>
+/* secret for parents: hold the coin counter for 2 seconds, let go, then tap it 3 times (within 4 seconds) -> +100 coins */
+(()=>{const el=document.getElementById('coinPill');if(!el)return;
+ el.style.webkitTouchCallout='none';el.style.userSelect='none';el.addEventListener('contextmenu',e=>e.preventDefault());
+ let hold=null,downAt=0,armed=0,taps=0;
+ const give=()=>{try{S.coins+=100;save();syncCoins();if(S.sound!==false&&SFX.coin){SFX.coin();setTimeout(()=>SFX.coin(),180);}}catch(e){}
+   el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');};
+ el.addEventListener('pointerdown',()=>{downAt=Date.now();clearTimeout(hold);hold=setTimeout(()=>{armed=Date.now();taps=0;},2000);});
+ const stop=()=>clearTimeout(hold);
+ el.addEventListener('pointercancel',stop);el.addEventListener('pointerleave',stop);
+ el.addEventListener('pointerup',()=>{stop();const now=Date.now();
+   if(now-downAt>=2000)return;                       // the long press itself
+   if(armed&&now-armed<=4000){if(++taps>=3){armed=0;taps=0;give();}}else{armed=0;taps=0;}});
+})();
+</script>
 </body>
 </html>
