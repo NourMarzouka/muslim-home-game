@@ -1324,11 +1324,11 @@ restTexts();
 </script>
 
 <script>
-/* secret for parents: hold the coin counter for 2 seconds, let go, then tap it 3 times (within 4 seconds) -> +100 coins */
+/* secret for parents: hold the coin counter for 2 seconds, let go, then tap it 3 times (within 4 seconds) -> +1000 coins and everything unlocked */
 (()=>{const el=document.getElementById('coinPill');if(!el)return;
  el.style.webkitTouchCallout='none';el.style.userSelect='none';el.addEventListener('contextmenu',e=>e.preventDefault());
  let hold=null,downAt=0,armed=0,taps=0;
- const give=()=>{try{S.coins+=100;save();syncCoins();if(S.sound!==false&&SFX.coin){SFX.coin();setTimeout(()=>SFX.coin(),180);}}catch(e){}
+ const give=()=>{try{S.coins+=1000;S.unl={ar:Math.max(S.unl&&S.unl.ar||0,LETTERS_AR.length),en:Math.max(S.unl&&S.unl.en||0,LETTERS_EN.length)};S.unlocked=LETTERS_AR.length;save();syncCoins();if(typeof updateLetPill==='function')updateLetPill();if(S.sound!==false&&SFX.coin){SFX.coin();setTimeout(()=>SFX.coin(),180);}}catch(e){}
    el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');};
  el.addEventListener('pointerdown',()=>{downAt=Date.now();clearTimeout(hold);hold=setTimeout(()=>{armed=Date.now();taps=0;},2000);});
  const stop=()=>clearTimeout(hold);
