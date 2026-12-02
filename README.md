@@ -11,6 +11,8 @@ A game for children around age 5 to learn the daily adhkar, good manners and the
 ▶️ **العب مباشرة في المتصفح:** https://nourmarzouka.github.io/muslim-home-game/
 🎮 **كل الألعاب:** https://nourmarzouka.github.io/kids-learning-games/
 
+⬇️ **تحميل للعب بدون إنترنت / Download for offline play:** https://nourmarzouka.github.io/muslim-home-game/portable/MuslimHome.html
+
 بدون إنترنت: افتح الملف [`portable/MuslimHome.html`](portable/MuslimHome.html) في أي متصفح.
 
 ## ما في اللعبة
